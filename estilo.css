@@ -1,0 +1,61 @@
+/* Los colores y la letra son los de la app: papel, verde lo propio y rojo lo del rival. */
+@font-face { font-family: Atkinson; src: url(letra/atkinson_regular.ttf); font-display: swap }
+@font-face { font-family: Atkinson; src: url(letra/atkinson_bold.ttf); font-weight: 700; font-display: swap }
+:root { --papel: #f1e8cf; --carta: #faf4e2; --tinta: #26261f; --suave: #55523f; --verde: #2f5527; --rojo: #9a2f22; --mio: #c6d5ae; --suyo: #e6c3b5; --cielo: #d1d8dc; --raya: #cfc4a2; color-scheme: light }
+* { box-sizing: border-box }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100% }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+body { margin: 0; background: var(--papel); color: var(--tinta); font: 1.2rem/1.55 Atkinson, system-ui, sans-serif }
+a { color: var(--verde); text-underline-offset: .18em }
+:focus-visible { outline: 3px solid var(--verde); outline-offset: 3px; border-radius: 4px }
+h1, h2, h3, h4 { line-height: 1.15; margin: 0; text-wrap: balance }
+h1 { font-size: clamp(2.3rem, 6vw, 3.8rem); letter-spacing: -.02em }
+h2 { font-size: clamp(1.7rem, 4vw, 2.3rem); margin-bottom: 1.2rem }
+h3 { font-size: 1.35rem } p + h3 { margin-top: 2rem }
+p { margin: .7em 0 0; text-wrap: pretty; max-width: 42rem }
+ul, ol { margin: .7em 0 0 } img, video { max-width: 100%; height: auto; display: block }
+.barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem 1.5rem; padding: .8rem clamp(1rem, 4vw, 3rem); border-bottom: 2px solid var(--raya) }
+.casa { display: flex; align-items: center; gap: .6rem; font-weight: 700; font-size: 1.35rem; color: var(--tinta); text-decoration: none }
+nav { display: flex; flex-wrap: wrap; gap: 0 1.3rem } nav a { padding: .55rem 0 } nav [aria-current] { color: var(--tinta); font-weight: 700; text-decoration: none }
+main { max-width: 74rem; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 3rem) 4rem }
+main > section { padding-top: 4.5rem }
+.entrada { font-size: 1.4rem; line-height: 1.45 }
+.nota, .tipo, figcaption { color: var(--suave) }
+figure { margin: 0 } figcaption { margin-top: .6rem; font-size: 1.08rem; max-width: 26rem }
+
+main > .portada { padding-top: 3rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 21rem); gap: 3rem; align-items: start }
+.portada video { width: 100%; border-radius: 14px; background: var(--tinta) }
+.indice { list-style: none; padding: 0; margin-top: 1.8rem; columns: 2; column-gap: 2rem; max-width: 34rem } .indice a { display: block; padding: .4rem 0 }
+
+.lado { display: grid; grid-template-columns: minmax(0, 23rem) minmax(0, 1fr); gap: 3rem; align-items: center }
+#ronda .lado { grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); align-items: start }
+.captura { position: relative; margin-right: 1.1rem } .captura img, .lado figure img { border-radius: 14px; border: 2px solid var(--raya) }
+.marca, .leyenda li::before { background: var(--tinta); color: #fff; border-radius: 50%; width: 2.1rem; height: 2.1rem; display: grid; place-items: center; font-weight: 700; font-size: 1.1rem; line-height: 1 }
+.marca { position: absolute; right: -1.05rem; transform: translateY(-50%); box-shadow: 0 0 0 3px var(--papel) }
+.leyenda, .pasos { list-style: none; padding: 0; margin: 0; counter-reset: n }
+.leyenda li, .pasos li { counter-increment: n; position: relative; padding-left: 3.1rem } .leyenda li + li { margin-top: 1.1rem }
+.leyenda li::before { content: counter(n); position: absolute; left: 0; top: -.1rem }
+.pasos li + li { margin-top: 1.5rem } .pasos li::before { content: counter(n); position: absolute; left: 0; top: -.35rem; font-size: 2.2rem; line-height: 1; font-weight: 700; color: var(--verde) }
+.pasos p { margin-top: .3rem }
+
+.lado.carta { grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) minmax(0, 17rem) }
+dl { margin: 0 } dt { font-weight: 700; display: flex; align-items: center; gap: .5rem } dd { margin: .1rem 0 1.1rem }
+.i { width: 1.25em; height: 1.25em; fill: currentColor; vertical-align: -.25em; flex: none }
+
+.tres { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem } .tres li { background: var(--mio); border-radius: 12px; padding: 1.2rem 1.3rem 1.4rem }
+.consejos { padding-left: 1.2em; max-width: 46rem } .consejos li + li { margin-top: .8rem }
+.dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 3rem; align-items: start }
+.batalla .tipo { margin-top: .2rem } summary { cursor: pointer; font-weight: 700; color: var(--verde); padding: .8rem 0 } .rondas { padding-left: 1.4em; margin: 0 } .rondas li + li { margin-top: 1.2rem } .rondas p { margin-top: .2rem }
+
+.clave { max-width: none } #cartas > h3 { margin-top: 2.2rem }
+.naipes { list-style: none; padding: 0; margin-top: 1rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 1.1rem } .naipes.uno { margin: 0; grid-template-columns: 1fr }
+.naipe { background: var(--carta); border-radius: 12px; overflow: hidden; border: 2px solid var(--verde) } .naipe.GERMANY { border-color: var(--rojo) }
+.dibujo { position: relative; background: var(--cielo) } .dibujo img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover }
+.coste { position: absolute; left: .5rem; top: .5rem; background: var(--tinta); color: #fff; border-radius: 8px; padding: .1rem .7rem; font-size: 1.3rem } .coste.quieto { position: static; font-size: 1.1rem; padding: 0 .55rem }
+.datos { padding: .9rem 1rem 1.1rem } .datos p { margin-top: .5rem; font-size: 1.08rem; line-height: 1.45 } .datos .tipo { margin-top: .1rem } .datos .cifras { display: flex; gap: 1.1rem; font-weight: 700; font-size: 1.25rem } .regla { font-weight: 700 }
+
+.texto { padding-top: 3rem; max-width: 44rem } .texto h2 { font-size: 1.55rem; margin: 2.4rem 0 .2rem } .texto li + li { margin-top: .5rem } .texto li { overflow-wrap: anywhere }
+footer { border-top: 2px solid var(--raya); padding: 1.5rem clamp(1rem, 4vw, 3rem) 2.5rem; color: var(--suave) } footer p { margin-top: .4rem }
+
+@media (max-width: 62rem) { .lado.carta { grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) } .lado.carta figure { grid-column: 1 / -1; max-width: 22rem } }
+@media (max-width: 48rem) { main > .portada, .lado, #ronda .lado, .lado.carta { grid-template-columns: minmax(0, 1fr); gap: 2rem } .portada video, .captura, .lado figure { max-width: 23rem } .naipes.uno { max-width: 15rem } main > section { padding-top: 3.2rem } }
