@@ -47,6 +47,7 @@ dl { margin: 0 } dt { font-weight: 700; display: flex; align-items: center; gap:
 .dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 3rem; align-items: start }
 .batalla .tipo { margin-top: .2rem } summary { cursor: pointer; font-weight: 700; color: var(--verde); padding: .8rem 0 } .rondas { padding-left: 1.4em; margin: 0 } .rondas li + li { margin-top: 1.2rem } .rondas p { margin-top: .2rem }
 
+.aviso { margin-top: 2.5rem }
 .clave { max-width: none } #cartas > h3 { margin-top: 2.2rem }
 .naipes { list-style: none; padding: 0; margin-top: 1rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 1.1rem } .naipes.uno { margin: 0; grid-template-columns: 1fr }
 .naipe { background: var(--carta); border-radius: 12px; overflow: hidden; border: 2px solid var(--verde) } .naipe.GERMANY { border-color: var(--rojo) }
